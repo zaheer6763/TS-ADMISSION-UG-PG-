@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Telangana Admission Predictor 2025</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>"/>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Hind:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<style>
+/* ════ VARIABLES ════════════════════════════════════ */
+:root{
+  --bg:#0b0d1a;--card:#161b30;--card2:#1c2240;--border:#252d55;
+  --accent:#e8602a;--a2:#f5a623;--teal:#00e5b0;--blue:#3d8ef0;
+  --purple:#9b59f7;--pink:#e0407a;
+  --safe:#22d46e;--mod:#f0a020;--tough:#e84040;
+  --text:#e6eaf8;--muted:#6878bb;--muted2:#4a5899;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Hind',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+a{color:inherit;text-decoration:none}
+
+/* ════ HEADER ════════════════════════════════════════ */
+.hdr{background:linear-gradient(135deg,#0b0d1a 0%,#161038 55%,#0a1620 100%);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:600}
+.hdr::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(232,96,42,.04),transparent 40%);pointer-events:none}
+.hdr-in{max-width:1180px;margin:0 auto;padding:11px 16px;display:flex;align-items:center;gap:11px;position:relative;z-index:1}
+.logo{width:40px;height:40px;background:linear-gradient(135deg,var(--accent),var(--a2));border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:'Rajdhani';font-weight:700;font-size:14px;color:#fff;flex-shrink:0;box-shadow:0 4px 14px rgba(232,96,42,.38)}
+.hdr-txt h1{font-family:'Rajdhani';font-size:16px;font-weight:700;color:#fff;line-height:1}
+.hdr-txt p{font-size:9px;color:var(--muted);margin-top:2px}
+.hdr-right{margin-left:auto;display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+.hbdg{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:3px 8px;font-size:9px;color:var(--muted)}
+.hbdg b{color:var(--teal)}
+.api-dot{font-size:9px;padding:3px 8px;border-radius:20px;background:rgba(34,212,110,.1);color:var(--safe);border:1px solid rgba(34,212,110,.22);display:flex;align-items:center;gap:4px}
+.api-dot::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--safe);animation:blink 2s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.api-dot.off{background:rgba(232,64,64,.1);color:var(--tough);border-color:rgba(232,64,64,.22)}
+.api-dot.off::before{background:var(--tough);animation:none}
+
+/* ════ MAIN ══════════════════════════════════════════ */
+.main{max-width:1180px;margin:0 auto;padding:18px 14px 56px}
+
+/* ════ CARD BASE ═════════════════════════════════════ */
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;position:relative}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--a2),var(--teal));border-radius:14px 14px 0 0}
+.card+.card{margin-top:14px}
+.sec-title{font-family:'Rajdhani';font-size:15px;font-weight:700;display:flex;align-items:center;gap:7px;margin-bottom:14px}
+.sec-title .sub{font-size:10px;color:var(--muted);font-family:'Hind';font-weight:400}
+
+/* ════ FORM ══════════════════════════════════════════ */
+.lvl-toggle{display:inline-flex;background:var(--bg);border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-bottom:14px}
+.lvl-toggle button{padding:7px 18px;background:none;border:none;color:var(--muted);font-family:'Hind';font-size:12px;cursor:pointer;transition:all .2s}
+.lvl-toggle button.on{background:var(--accent);color:#fff;font-weight:600}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:11px}
+.fg label{display:block;font-size:9px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;margin-bottom:4px}
+.fg select,.fg input{width:100%;padding:8px 10px;background:var(--bg);border:1px solid var(--border);border-radius:7px;color:var(--text);font-size:12px;font-family:'Hind';appearance:none;cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.fg select:focus,.fg input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 2px rgba(232,96,42,.12)}
+.fg select option{background:#161b30}
+.predict-btn{width:100%;padding:12px;background:linear-gradient(135deg,var(--accent),var(--a2));border:none;border-radius:9px;color:#fff;font-family:'Rajdhani';font-size:15px;font-weight:700;letter-spacing:.6px;cursor:pointer;margin-top:14px;transition:all .25s}
+.predict-btn:hover{transform:translateY(-2px);box-shadow:0 7px 22px rgba(232,96,42,.42)}
+.predict-btn:disabled{opacity:.7;cursor:not-allowed;transform:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spin{display:inline-block;width:11px;height:11px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .65s linear infinite;margin-right:6px;vertical-align:middle}
+
+/* ════ RESULTS ═══════════════════════════════════════ */
+.rs{display:none}.rs.show{display:block;animation:up .3s ease}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.zone-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.zc{padding:13px 10px;border-radius:12px;border:1px solid;text-align:center}
+.zc.safe{background:rgba(34,212,110,.07);border-color:rgba(34,212,110,.28)}
+.zc.mod{background:rgba(240,160,32,.07);border-color:rgba(240,160,32,.28)}
+.zc.tough{background:rgba(232,64,64,.07);border-color:rgba(232,64,64,.28)}
+.zc .pct{font-family:'Rajdhani';font-size:30px;font-weight:700}
+.zc.safe .pct{color:var(--safe)}.zc.mod .pct{color:var(--mod)}.zc.tough .pct{color:var(--tough)}
+.zc .zlbl{font-size:10px;color:var(--muted);margin-top:2px}.zc .zcnt{font-size:9px;margin-top:3px;opacity:.65}
+.charts-row{display:grid;grid-template-columns:1fr 270px;gap:12px;margin-bottom:14px}
+.ch{background:var(--card);border:1px solid var(--border);border-radius:13px;padding:15px}
+.ch h3{font-family:'Rajdhani';font-size:13px;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:6px}
+.ch-badge{background:rgba(232,96,42,.14);color:var(--accent);font-size:9px;padding:1px 6px;border-radius:20px;font-family:'Hind';font-weight:600}
+.bar-w{height:260px;position:relative}.pie-w{height:170px;position:relative;margin:0 auto;width:170px}
+.pie-lgd{margin-top:10px}
+.pli{display:flex;align-items:center;gap:5px;margin-bottom:5px;font-size:10px}
+.pld{width:7px;height:7px;border-radius:2px;flex-shrink:0}
+.trend-card{background:var(--card);border:1px solid var(--border);border-radius:13px;padding:15px;margin-bottom:14px}
+.trend-card h3{font-family:'Rajdhani';font-size:13px;font-weight:700;margin-bottom:12px}
+.tg{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.tb{background:var(--bg);border:1px solid var(--border);border-radius:9px;padding:10px;text-align:center}
+.tb .yl{font-size:9px;color:var(--muted);margin-bottom:3px}.tb .yr{font-family:'Rajdhani';font-size:18px;font-weight:700;color:var(--a2)}.tb .yc{font-size:9px;margin-top:2px}.tb .yc.up{color:var(--safe)}.tb .yc.dn{color:var(--tough)}
+
+/* ════ TABLE/MAP TOGGLE ══════════════════════════════ */
+.col-card{background:var(--card);border:1px solid var(--border);border-radius:13px;padding:15px;margin-bottom:14px}
+.col-card>h3{font-family:'Rajdhani';font-size:13px;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:6px}
+.vtrow{display:flex;align-items:center;gap:8px;margin-bottom:11px;flex-wrap:wrap}
+.vtog{display:inline-flex;background:var(--bg);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.vtog button{padding:7px 14px;background:none;border:none;color:var(--muted);font-family:'Hind';font-size:11px;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:4px}
+.vtog button.on{background:var(--blue);color:#fff;font-weight:600}
+.vtog button.map-on{background:var(--teal);color:#0b0d1a;font-weight:700}
+.rc{font-size:10px;color:var(--muted);margin-left:auto}
+.frow{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.si{flex:1;min-width:120px;background:var(--bg);border:1px solid var(--border);border-radius:7px;padding:7px 9px;color:var(--text);font-family:'Hind';font-size:11px}
+.si:focus{outline:none;border-color:var(--accent)}
+.fs{background:var(--bg);border:1px solid var(--border);border-radius:7px;padding:7px 8px;color:var(--text);font-family:'Hind';font-size:11px;appearance:none;cursor:pointer}
+.fs:focus{outline:none;border-color:var(--accent)}.fs option{background:#161b30}
+.tbl-panel.hide{display:none}
+.map-panel{display:none}.map-panel.show{display:block}
+table{width:100%;border-collapse:collapse}
+th{background:rgba(255,255,255,.03);padding:8px 9px;text-align:left;font-size:9px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;border-bottom:1px solid var(--border)}
+td{padding:9px 9px;font-size:11px;border-bottom:1px solid rgba(37,45,85,.4);vertical-align:middle}
+tr{cursor:pointer;transition:background .12s}tr:hover td{background:rgba(232,96,42,.05)}
+tbody tr:last-child td{border-bottom:none}
+.ztag{display:inline-flex;align-items:center;gap:2px;padding:2px 6px;border-radius:20px;font-size:9px;font-weight:600}
+.ztag.safe{background:rgba(34,212,110,.11);color:var(--safe)}
+.ztag.moderate{background:rgba(240,160,32,.11);color:var(--mod)}
+.ztag.tough{background:rgba(232,64,64,.11);color:var(--tough)}
+.cn{font-weight:500;color:var(--text)}.cn small{display:block;color:var(--muted);font-size:9px;margin-top:1px}
+.rnk{font-family:'Rajdhani';font-size:13px;font-weight:700;color:var(--a2)}
+.fee{color:var(--teal);font-size:11px}
+.det-btn{background:rgba(232,96,42,.1);color:var(--accent);border:1px solid rgba(232,96,42,.22);padding:3px 8px;border-radius:6px;font-size:9px;cursor:pointer;font-family:'Hind';transition:all .2s}
+.det-btn:hover{background:rgba(232,96,42,.22)}
+.empty{text-align:center;padding:24px;color:var(--muted);font-size:12px}
+
+/* ════ MAP ════════════════════════════════════════════ */
+#rMap{height:480px;border-radius:12px;border:1px solid var(--border);overflow:hidden;z-index:1}
+.leaflet-tile{filter:brightness(.78) saturate(.6) hue-rotate(185deg)}
+.leaflet-container{background:#0b0d1a !important;font-family:'Hind',sans-serif}
+.ms-row{display:flex;gap:8px;margin-bottom:9px;flex-wrap:wrap}
+.ms{flex:1;min-width:80px;background:var(--bg);border:1px solid var(--border);border-radius:9px;padding:8px 9px;text-align:center}
+.ms .mn{font-family:'Rajdhani';font-size:19px;font-weight:700}.ms .ml{font-size:8px;color:var(--muted);margin-top:1px}
+.ms.s .mn{color:var(--safe)}.ms.m .mn{color:var(--mod)}.ms.t .mn{color:var(--tough)}
+.mc-row{display:flex;gap:5px;margin-bottom:8px;flex-wrap:wrap;align-items:center}
+.mcb{background:var(--bg);border:1px solid var(--border);border-radius:7px;padding:5px 9px;color:var(--muted);font-family:'Hind';font-size:9px;cursor:pointer;transition:all .2s}
+.mcb:hover,.mcb.on{background:rgba(61,142,240,.12);border-color:var(--blue);color:var(--blue)}
+.map-lgd{position:absolute;bottom:24px;left:10px;z-index:10;background:rgba(11,13,26,.93);border:1px solid var(--border);border-radius:9px;padding:8px 10px;backdrop-filter:blur(5px)}
+.mli{display:flex;align-items:center;gap:5px;font-size:9px;color:var(--text);margin-bottom:3px}.mli:last-child{margin-bottom:0}
+.mldot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+
+/* ════ LEAFLET POPUPS ════════════════════════════════ */
+.leaflet-popup-content-wrapper{background:rgba(22,27,48,.97)!important;border:1px solid var(--border)!important;border-radius:11px!important;padding:0!important;overflow:hidden;box-shadow:0 8px 28px rgba(0,0,0,.65)!important}
+.leaflet-popup-content{margin:0!important;padding:0!important;width:230px!important}
+.leaflet-popup-tip{background:rgba(22,27,48,.97)!important}
+.leaflet-popup-close-button{color:var(--muted)!important;top:4px!important;right:4px!important;font-size:13px!important}
+.lpop{padding:11px 12px}
+.lpop-name{font-family:'Rajdhani';font-size:14px;font-weight:700;color:var(--text);line-height:1.2;margin-bottom:3px}
+.lpop-addr{font-size:9px;color:var(--muted);margin-bottom:7px}
+.lpop-tags{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:7px}
+.ltag{font-size:8px;padding:1px 6px;border-radius:20px;font-weight:600}
+.ltag.safe{background:rgba(34,212,110,.13);color:var(--safe)}.ltag.moderate{background:rgba(240,160,32,.13);color:var(--mod)}.ltag.tough{background:rgba(232,64,64,.13);color:var(--tough)}.ltag.type{background:rgba(61,142,240,.12);color:var(--blue)}.ltag.naac{background:rgba(155,89,247,.12);color:var(--purple)}
+.lpop-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:7px}
+.lps{background:rgba(255,255,255,.04);border-radius:6px;padding:5px 7px;text-align:center}
+.lps .lv{font-family:'Rajdhani';font-size:13px;font-weight:700;color:var(--a2)}.lps .ll{font-size:8px;color:var(--muted);margin-top:1px}
+.lpop-btn{width:100%;padding:6px;background:linear-gradient(135deg,rgba(232,96,42,.2),rgba(245,166,35,.13));border:1px solid rgba(232,96,42,.28);border-radius:6px;color:var(--accent);font-family:'Hind';font-size:10px;font-weight:600;cursor:pointer;text-align:center;transition:all .2s}
+.lpop-btn:hover{background:linear-gradient(135deg,rgba(232,96,42,.32),rgba(245,166,35,.22))}
+
+/* ════ MODAL ═════════════════════════════════════════ */
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:9000;align-items:center;justify-content:center;padding:12px}
+.overlay.open{display:flex}
+.modal{background:var(--card2);border:1px solid var(--border);border-radius:18px;max-width:640px;width:100%;max-height:92vh;overflow-y:auto;position:relative;animation:mIn .2s ease}
+@keyframes mIn{from{transform:scale(.93);opacity:0}to{transform:scale(1);opacity:1}}
+.modal::-webkit-scrollbar{width:3px}
+.m-close{position:absolute;top:10px;right:10px;width:28px;height:28px;background:rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.12);border-radius:50%;color:#fff;font-size:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:10;transition:background .15s}
+.m-close:hover{background:rgba(255,255,255,.15)}
+
+/* Modal map hero */
+.m-map-wrap{width:100%;height:180px;border-radius:16px 16px 0 0;overflow:hidden;position:relative;background:var(--bg)}
+#mMap{width:100%;height:100%}
+.m-map-ov{position:absolute;bottom:0;left:0;right:0;padding:10px 15px 9px;background:linear-gradient(0deg,rgba(28,34,64,.97) 55%,transparent);pointer-events:none}
+.m-map-ov h2{font-family:'Rajdhani';font-size:17px;font-weight:700;color:#fff;line-height:1.2}
+.m-map-ov p{font-size:9px;color:var(--muted);margin-top:2px}
+.m-body{padding:14px 15px 16px}
+
+/* Info grid */
+.ig{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:13px}
+.ib{background:var(--bg);border:1px solid var(--border);border-radius:9px;padding:10px}
+.iblbl{font-size:8px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);margin-bottom:3px}
+.ibval{font-family:'Rajdhani';font-size:16px;font-weight:700}
+.ibval.g{color:var(--safe)}.ibval.a{color:var(--mod)}.ibval.t{color:var(--teal)}.ibval.b{color:var(--blue)}
+
+/* Modal tabs */
+.mtabs{display:flex;background:var(--bg);border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-bottom:13px}
+.mtab{flex:1;padding:8px 4px;background:none;border:none;color:var(--muted);font-family:'Hind';font-size:10px;cursor:pointer;transition:all .2s;text-align:center;white-space:nowrap}
+.mtab.on{background:var(--accent);color:#fff;font-weight:600}
+
+/* Overview tab */
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:11px}
+.chips-lbl{font-size:8px;color:var(--muted);width:100%;margin-bottom:3px;text-transform:uppercase;letter-spacing:.7px}
+.chip{background:rgba(155,89,247,.09);color:var(--purple);border:1px solid rgba(155,89,247,.18);padding:2px 7px;border-radius:20px;font-size:9px}
+.hi-box{background:var(--bg);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:0 9px 9px 0;padding:10px 12px;margin-bottom:11px;font-size:11px;line-height:1.6;color:var(--muted)}
+.fac-chips{display:flex;flex-wrap:wrap;gap:4px}
+.fc-chip{background:rgba(0,229,176,.07);color:var(--teal);border:1px solid rgba(0,229,176,.16);padding:2px 8px;border-radius:20px;font-size:9px;font-weight:600}
+
+/* Gallery tab */
+.gal-cats{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px}
+.gcat{padding:5px 10px;background:var(--bg);border:1px solid var(--border);border-radius:20px;color:var(--muted);font-family:'Hind';font-size:9px;cursor:pointer;transition:all .2s;white-space:nowrap}
+.gcat.on{background:rgba(61,142,240,.14);border-color:var(--blue);color:var(--blue)}
+.gal-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.gal-img-wrap{position:relative;border-radius:8px;overflow:hidden;border:1px solid var(--border);cursor:pointer;background:var(--bg)}
+.gal-img{width:100%;height:118px;object-fit:cover;display:block;transition:transform .25s}
+.gal-img-wrap:hover .gal-img{transform:scale(1.04)}
+.gal-img-wrap::after{content:attr(data-cap);position:absolute;bottom:0;left:0;right:0;padding:4px 7px;background:rgba(0,0,0,.65);font-size:8px;color:rgba(255,255,255,.75);font-family:'Hind'}
+.gal-err{display:flex;align-items:center;justify-content:center;height:118px;background:rgba(255,255,255,.03);color:var(--muted);font-size:9px;flex-direction:column;gap:4px}
+.gal-err span{font-size:20px}
+.gal-desc{font-size:10px;color:var(--muted);margin-top:9px;padding:9px;background:var(--bg);border-radius:7px;line-height:1.55}
+/* Map tab inside modal */
+.map-tab-content{position:relative}
+#mGalleryMap{width:100%;height:260px;border-radius:9px;border:1px solid var(--border);overflow:hidden}
+.map-links{display:flex;gap:7px;margin-top:9px}
+.mlink{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;padding:8px;border-radius:8px;font-size:10px;font-weight:600;cursor:pointer;text-decoration:none;transition:all .2s}
+.mlink.gm{background:rgba(61,142,240,.1);color:var(--blue);border:1px solid rgba(61,142,240,.22)}.mlink.gm:hover{background:rgba(61,142,240,.2)}
+.mlink.sv{background:rgba(0,229,176,.08);color:var(--teal);border:1px solid rgba(0,229,176,.18)}.mlink.sv:hover{background:rgba(0,229,176,.16)}
+.mlink.web{background:rgba(155,89,247,.09);color:var(--purple);border:1px solid rgba(155,89,247,.18)}.mlink.web:hover{background:rgba(155,89,247,.18)}
+
+/* Placement tab */
+.pkg-sec h4{font-family:'Rajdhani';font-size:12px;font-weight:700;margin-bottom:9px;color:var(--muted);text-transform:uppercase}
+.pr{display:flex;align-items:center;gap:7px;margin-bottom:5px}
+.pyr{font-size:10px;color:var(--muted);width:30px;flex-shrink:0}
+.pbw{flex:1;background:rgba(255,255,255,.05);border-radius:3px;height:6px}
+.pbf{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--teal),var(--blue));transition:width .6s}
+.pamt{font-size:10px;font-weight:600;color:var(--text);width:45px;text-align:right}
+.rec-box{background:var(--bg);border:1px solid var(--border);border-radius:9px;padding:10px;margin-top:10px}
+.rec-label{font-size:8px;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);margin-bottom:5px}
+.rec-names{font-size:11px;color:var(--text);font-weight:500;line-height:1.6}
+
+/* ════ LIGHTBOX ══════════════════════════════════════ */
+.lb{display:none;position:fixed;inset:0;background:rgba(0,0,0,.96);z-index:99999;align-items:center;justify-content:center;flex-direction:column}
+.lb.open{display:flex}
+.lb img{max-width:92vw;max-height:80vh;object-fit:contain;border-radius:9px}
+.lb-close{position:absolute;top:14px;right:14px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;width:34px;height:34px;border-radius:50%;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.lb-cap{margin-top:10px;color:rgba(255,255,255,.65);font-size:11px}
+
+/* ════ CHATBOT ═══════════════════════════════════════ */
+.chat-fab{position:fixed;bottom:24px;right:24px;width:54px;height:54px;background:linear-gradient(135deg,var(--accent),var(--a2));border:none;border-radius:50%;color:#fff;font-size:20px;cursor:pointer;box-shadow:0 4px 18px rgba(232,96,42,.52);z-index:7000;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.chat-fab:hover{transform:scale(1.08)}
+.chat-fab.open{background:linear-gradient(135deg,#3a3a4a,#555)}
+.chat-win{position:fixed;bottom:88px;right:24px;width:355px;max-height:510px;background:var(--card2);border:1px solid var(--border);border-radius:17px;display:flex;flex-direction:column;z-index:7000;box-shadow:0 14px 46px rgba(0,0,0,.65);animation:cUp .22s ease;overflow:hidden}
+.chat-win.hide{display:none}
+@keyframes cUp{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+.chat-hd{background:linear-gradient(135deg,var(--accent),var(--a2));padding:12px 14px;display:flex;align-items:center;gap:9px;flex-shrink:0}
+.chat-av{width:32px;height:32px;background:rgba(255,255,255,.22);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.chat-hd-txt strong{display:block;font-family:'Rajdhani';font-size:14px;font-weight:700;color:#fff}
+.chat-hd-txt small{font-size:9px;opacity:.85;color:#fff}
+.chat-hd-btns{margin-left:auto;display:flex;gap:4px}
+.chb{background:rgba(255,255,255,.15);border:none;color:#fff;width:25px;height:25px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:11px;transition:background .15s}
+.chb:hover{background:rgba(255,255,255,.28)}
+.chat-status{background:rgba(0,0,0,.2);padding:5px 14px;font-size:9px;color:rgba(255,255,255,.7);text-align:center;flex-shrink:0}
+.chat-status.ok{color:rgba(34,212,110,.9)}
+.chat-msgs{flex:1;overflow-y:auto;padding:11px;display:flex;flex-direction:column;gap:8px;min-height:160px;max-height:310px}
+.chat-msgs::-webkit-scrollbar{width:2px}.chat-msgs::-webkit-scrollbar-thumb{background:var(--border)}
+.msg{display:flex;gap:6px;max-width:90%;animation:mUp .18s ease}
+@keyframes mUp{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.msg.bot{align-self:flex-start}.msg.usr{align-self:flex-end;flex-direction:row-reverse}
+.m-av{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;margin-top:2px}
+.msg.bot .m-av{background:linear-gradient(135deg,var(--accent),var(--a2))}
+.msg.usr .m-av{background:rgba(61,142,240,.25);color:var(--blue)}
+.m-bbl{padding:8px 10px;border-radius:10px;font-size:11px;line-height:1.55;word-break:break-word}
+.msg.bot .m-bbl{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.07);border-radius:3px 10px 10px 10px;color:var(--text)}
+.msg.usr .m-bbl{background:linear-gradient(135deg,rgba(232,96,42,.28),rgba(245,166,35,.18));border:1px solid rgba(232,96,42,.22);border-radius:10px 3px 10px 10px;color:var(--text)}
+.m-bbl strong{color:var(--a2);font-size:10px;display:block;margin-bottom:2px}
+.m-bbl ul{padding-left:13px;margin-top:3px}.m-bbl li{margin-bottom:2px}
+.m-bbl p{margin-bottom:4px}
+.typing{display:flex;gap:4px;padding:9px 11px;background:rgba(255,255,255,.05);border-radius:9px;width:fit-content}
+.typing span{width:5px;height:5px;background:var(--muted);border-radius:50%;animation:ty 1.2s ease-in-out infinite}
+.typing span:nth-child(2){animation-delay:.2s}.typing span:nth-child(3){animation-delay:.4s}
+@keyframes ty{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-5px)}}
+.sug-row{padding:5px 11px;display:flex;gap:4px;flex-wrap:wrap;border-top:1px solid var(--border);flex-shrink:0}
+.sug{background:rgba(232,96,42,.09);color:var(--accent);border:1px solid rgba(232,96,42,.18);padding:3px 8px;border-radius:20px;font-size:9px;cursor:pointer;font-family:'Hind';transition:all .2s;white-space:nowrap}
+.sug:hover{background:rgba(232,96,42,.2)}
+.inp-row{padding:9px 11px;border-top:1px solid var(--border);display:flex;gap:5px;flex-shrink:0}
+.chat-inp{flex:1;background:var(--bg);border:1px solid var(--border);border-radius:7px;padding:7px 9px;color:var(--text);font-family:'Hind';font-size:11px;resize:none;max-height:75px;line-height:1.4}
+.chat-inp:focus{outline:none;border-color:var(--accent)}
+.send-btn{background:linear-gradient(135deg,var(--accent),var(--a2));border:none;border-radius:7px;color:#fff;width:32px;height:32px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;transition:all .2s;align-self:flex-end}
+.send-btn:hover{transform:scale(1.06)}.send-btn:disabled{opacity:.45;cursor:not-allowed}
+
+/* ════ TOAST ═════════════════════════════════════════ */
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--card2);border:1px solid var(--border);border-radius:9px;padding:9px 15px;font-size:11px;z-index:99999;animation:toastIn .22s ease;box-shadow:0 6px 22px rgba(0,0,0,.5);white-space:nowrap}
+@keyframes toastIn{from{transform:translateX(-50%) translateY(8px);opacity:0}to{transform:translateX(-50%) translateY(0);opacity:1}}
+.toast.err{border-color:rgba(232,64,64,.4)}.toast.ok{border-color:rgba(34,212,110,.4)}
+
+/* ════ RESPONSIVE ════════════════════════════════════ */
+@media(max-width:860px){.charts-row{grid-template-columns:1fr}}
+@media(max-width:660px){.zone-row{grid-template-columns:1fr}.tg{grid-template-columns:repeat(2,1fr)}.hdr-right{display:none}.fgrid{grid-template-columns:repeat(2,1fr)}.ig{grid-template-columns:1fr}.gal-grid{grid-template-columns:1fr}.chat-win{width:calc(100vw - 20px);right:10px}}
+@media(max-width:460px){.fgrid{grid-template-columns:1fr}.frow{flex-direction:column}#rMap{height:360px}.m-map-wrap{height:140px}}
+</style>
+</head>
+<body>
+
+<!-- ═══ HEADER ═══ -->
+<header class="hdr">
+<div class="hdr-in">
+  <div class="logo">TS</div>
+  <div class="hdr-txt"><h1>Telangana Admission Predictor</h1><p>UG & PG · 110+ Colleges · Maps · Gallery · AI Counsellor · 2025</p></div>
+  <div class="hdr-right">
+    <div class="hbdg"><b>110+</b> Colleges</div>
+    <div class="hbdg"><b>10</b> Districts</div>
+    <div class="hbdg">Maps & Gallery</div>
+    <div class="api-dot" id="apiDot">Live</div>
+  </div>
+</div>
+</header>
+
+<!-- ═══ MAIN ═══ -->
+<main class="main">
+
+<!-- FORM CARD -->
+<div class="card">
+  <div class="sec-title">🔍 Admission Predictor <span class="sub">Rank · Cutoff · Gallery · Maps · AI Chat</span></div>
+  <div class="lvl-toggle">
+    <button id="ugBtn" class="on" onclick="setLevel('UG')">🎓 UG (Under Graduate)</button>
+    <button id="pgBtn"          onclick="setLevel('PG')">📚 PG (Post Graduate)</button>
+  </div>
+  <div class="fg fgrid">
+    <div><label>Entrance Exam</label>
+      <select id="exam"><option value="EAMCET_ENG">TS EAMCET – Engineering</option><option value="EAMCET_AG">TS EAMCET – Agriculture/Pharmacy</option></select>
+    </div>
+    <div><label>Course / Branch</label>
+      <select id="course">
+        <option value="CSE">Computer Science (CSE)</option><option value="AIDS">AI & Data Science</option>
+        <option value="AIML">AI & Machine Learning</option><option value="IT">Information Technology</option>
+        <option value="ECE">Electronics & Communication</option><option value="EEE">Electrical Engineering</option>
+        <option value="MECH">Mechanical Engineering</option><option value="CIVIL">Civil Engineering</option><option value="CHEM">Chemical Engineering</option>
+      </select>
+    </div>
+    <div><label>Category</label>
+      <select id="cat">
+        <option value="OC">OC (Open Category)</option><option value="BCA">BC-A</option>
+        <option value="BCB">BC-B</option><option value="BCC">BC-C</option><option value="BCD">BC-D</option>
+        <option value="BCE">BC-E</option><option value="SC">SC (Scheduled Caste)</option>
+        <option value="ST">ST (Scheduled Tribe)</option><option value="EWS">EWS</option>
+      </select>
+    </div>
+    <div><label>Your Rank</label><input type="number" id="rank" placeholder="e.g. 12500" min="1" max="300000"/></div>
+    <div><label>Year</label>
+      <select id="yr"><option value="2025">2025 (Latest)</option><option value="2024">2024</option><option value="2023">2023</option><option value="2022">2022</option></select>
+    </div>
+    <div><label>District</label>
+      <select id="dist">
+        <option value="ALL">All Telangana</option><option value="HYD">Hyderabad / Rangareddy</option>
+        <option value="WARANGAL">Warangal</option><option value="KARIMNAGAR">Karimnagar</option>
+        <option value="NIZAMABAD">Nizamabad</option><option value="KHAMMAM">Khammam</option>
+        <option value="NALGONDA">Nalgonda</option><option value="MAHBUBNAGAR">Mahbubnagar</option>
+        <option value="SANGAREDDY">Sangareddy / Medak</option><option value="ADILABAD">Adilabad</option>
+      </select>
+    </div>
+    <div><label>College Type</label>
+      <select id="ctype"><option value="ALL">All Types</option><option value="GOVT">Government</option><option value="AIDED">Aided</option><option value="PRIVATE">Private</option></select>
+    </div>
+  </div>
+  <button class="predict-btn" id="pBtn" onclick="predict()">⚡ Predict My Admissions</button>
+</div>
+
+<!-- RESULTS -->
+<div class="rs" id="rs">
+  <div class="zone-row" id="zoneRow"></div>
+  <div class="charts-row">
+    <div class="ch"><h3>📊 Top 15 Colleges — Closing Rank <span class="ch-badge" id="barYr">2025</span></h3><div class="bar-w"><canvas id="barC"></canvas></div></div>
+    <div class="ch"><h3>🥧 Zone Distribution</h3><div class="pie-w"><canvas id="pieC"></canvas></div><div class="pie-lgd" id="pieLgd"></div></div>
+  </div>
+  <div class="trend-card"><h3>📈 Cutoff Trend — <span id="trendLbl">—</span></h3><div class="tg" id="trendG"></div></div>
+  <div class="col-card">
+    <h3>🏛️ All Predicted Colleges</h3>
+    <div class="vtrow">
+      <div class="vtog">
+        <button id="tblBtn" class="on" onclick="setView('table')">📋 Table</button>
+        <button id="mapBtn"            onclick="setView('map')">🗺️ Map</button>
+      </div>
+      <span class="rc" id="rcnt"></span>
+    </div>
+    <div class="frow">
+      <input class="si" id="srch" type="text" placeholder="🔍 Search college or location…" oninput="filter()"/>
+      <select class="fs" id="zf" onchange="filter()"><option value="ALL">All Zones</option><option value="safe">✅ Safe</option><option value="moderate">⚠️ Moderate</option><option value="tough">🔴 Tough</option></select>
+      <select class="fs" id="tf" onchange="filter()"><option value="ALL">All Types</option><option value="GOVT">Govt</option><option value="AIDED">Aided</option><option value="PRIVATE">Private</option></select>
+      <select class="fs" id="sf" onchange="filter()"><option value="rank">Rank ↑</option><option value="fee">Fee ↑</option><option value="pkg">Package ↓</option></select>
+    </div>
+    <!-- TABLE -->
+    <div class="tbl-panel" id="tblPanel">
+      <div style="overflow-x:auto">
+        <table>
+          <thead><tr><th>#</th><th>College</th><th>District</th><th>Zone</th><th>Cutoff</th><th>Fee</th><th>Avg Pkg</th><th></th></tr></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+    </div>
+    <!-- MAP -->
+    <div class="map-panel" id="mapPanel">
+      <div class="ms-row" id="mapStats"></div>
+      <div class="mc-row">
+        <span style="font-size:9px;color:var(--muted)">Show:</span>
+        <button class="mcb on" data-z="ALL" onclick="mzf(this)">All</button>
+        <button class="mcb" data-z="safe" onclick="mzf(this)">✅ Safe</button>
+        <button class="mcb" data-z="moderate" onclick="mzf(this)">⚠️ Moderate</button>
+        <button class="mcb" data-z="tough" onclick="mzf(this)">🔴 Tough</button>
+        <button class="mcb" onclick="fitMap()" style="margin-left:auto">⛶ Fit</button>
+      </div>
+      <div style="position:relative">
+        <div id="rMap"></div>
+        <div class="map-lgd">
+          <div class="mli"><div class="mldot" style="background:var(--safe)"></div>Safe</div>
+          <div class="mli"><div class="mldot" style="background:var(--mod)"></div>Moderate</div>
+          <div class="mli"><div class="mldot" style="background:var(--tough)"></div>Tough</div>
+          <div class="mli"><div class="mldot" style="background:var(--blue)"></div>Govt/Aided</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</main>
+
+<!-- ═══ MODAL ═══ -->
+<div class="overlay" id="ov" onclick="ovClick(event)">
+<div class="modal" id="modal">
+  <button class="m-close" onclick="closeModal()">✕</button>
+  <div class="m-map-wrap"><div id="mMap"></div>
+    <div class="m-map-ov"><h2 id="mName"></h2><p id="mMeta"></p></div>
+  </div>
+  <div class="m-body">
+    <div class="ig" id="mIG"></div>
+    <div class="mtabs">
+      <button class="mtab on" onclick="mTab('ov',this)">📋 Overview</button>
+      <button class="mtab"    onclick="mTab('gal',this)">🖼️ Gallery</button>
+      <button class="mtab"    onclick="mTab('map',this)">🗺️ Map</button>
+      <button class="mtab"    onclick="mTab('pkg',this)">💼 Placement</button>
+    </div>
+    <div id="tab-ov">
+      <div class="chips" id="mChips"></div>
+      <div class="hi-box" id="mHi"></div>
+      <div class="fac-chips" id="mFac"></div>
+    </div>
+    <div id="tab-gal" style="display:none">
+      <div class="gal-cats" id="gCats"></div>
+      <div class="gal-grid" id="gGrid"></div>
+      <div class="gal-desc" id="gDesc"></div>
+    </div>
+    <div id="tab-map" style="display:none">
+      <div class="map-tab-content">
+        <div id="mGalleryMap"></div>
+        <div class="map-links">
+          <a class="mlink gm" id="mGM" href="#" target="_blank" rel="noopener">📍 Google Maps</a>
+          <a class="mlink sv" id="mSV" href="#" target="_blank" rel="noopener">🚶 Street View</a>
+          <a class="mlink web" id="mWeb" href="#" target="_blank" rel="noopener">🌐 Official Website</a>
+        </div>
+      </div>
+    </div>
+    <div id="tab-pkg" style="display:none">
+      <div class="pkg-sec"><h4>📦 Average Package History</h4><div id="mPkg"></div></div>
+      <div class="rec-box"><div class="rec-label">Top Recruiters</div><div class="rec-names" id="mRec"></div></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ═══ LIGHTBOX ═══ -->
+<div class="lb" id="lb" onclick="closeLB()">
+  <button class="lb-close" onclick="closeLB()">✕</button>
+  <img id="lbImg" src="" alt=""/>
+  <div class="lb-cap" id="lbCap"></div>
+</div>
+
+<!-- ═══ CHATBOT ═══ -->
+<button class="chat-fab" id="fab" onclick="toggleChat()" title="TsAdmit AI">🤖</button>
+<div class="chat-win hide" id="cWin">
+  <div class="chat-hd">
+    <div class="chat-av">🤖</div>
+    <div class="chat-hd-txt"><strong>TsAdmit AI</strong><small>Telangana Admission Counsellor</small></div>
+    <div class="chat-hd-btns">
+      <button class="chb" onclick="clearChat()" title="Clear">🗑️</button>
+      <button class="chb" onclick="toggleChat()" title="Close">✕</button>
+    </div>
+  </div>
+  <div class="chat-status" id="cStatus">Connecting…</div>
+  <div class="chat-msgs" id="cMsgs"></div>
+  <div class="sug-row" id="sugRow">
+    <button class="sug" onclick="useSug(this)">Best CSE colleges with rank 5000?</button>
+    <button class="sug" onclick="useSug(this)">JNTUH vs CBIT comparison?</button>
+    <button class="sug" onclick="useSug(this)">SC category fees at govt colleges?</button>
+    <button class="sug" onclick="useSug(this)">Top placements Warangal colleges?</button>
+  </div>
+  <div class="inp-row">
+    <textarea class="chat-inp" id="cInp" placeholder="Ask about colleges, cutoffs, hostels, fees…" rows="1" onkeydown="cKey(event)" oninput="aResize(this)"></textarea>
+    <button class="send-btn" id="sendBtn" onclick="sendMsg()">➤</button>
+  </div>
+</div>
+
+<!-- ═══ JAVASCRIPT ═══ -->
+<script>
+'use strict';
+const API = window.location.hostname === 'localhost' ? 'http://localhost:5000/api' : '/api';
+
+// ─── STATE ───────────────────────────────────────────────
+let LV='UG', VIEW='table', allR=[], barCI=null, pieCI=null;
+let rMap=null, mMap=null, mGalMap=null, mkrs=[], curModal=null, chatHist=[], chatOpen=false;
+let curGalCat='campus', curGalData={};
+
+const DIST={HYD:'Hyderabad',WARANGAL:'Warangal',KARIMNAGAR:'Karimnagar',NIZAMABAD:'Nizamabad',KHAMMAM:'Khammam',NALGONDA:'Nalgonda',MAHBUBNAGAR:'Mahbubnagar',SANGAREDDY:'Sangareddy',ADILABAD:'Adilabad'};
+const GAL_CATS=[
+  {k:'campus',l:'🏛️ Campus'},
+  {k:'lab',l:'🔬 Labs'},
+  {k:'library',l:'📚 Library'},
+  {k:'canteen',l:'🍽️ Canteen'},
+  {k:'ground',l:'⚽ Ground'},
+  {k:'event',l:'🎉 Events'},
+  {k:'hostel',l:'🏠 Hostel'},
+];
+const GAL_DESC={
+  campus:'Main building, entrance gate, administrative blocks and campus overview shots.',
+  lab:'Computer labs, electronics labs, research centres and workshop facilities.',
+  library:'Central library reading halls, digital resources, stacks and study areas.',
+  canteen:'Student canteen, food court, cafeteria and dining facilities.',
+  ground:'Sports grounds, cricket/football fields, basketball courts and outdoor areas.',
+  event:'Annual tech fests, cultural events, convocation ceremonies and workshops.',
+  hostel:'Boys and girls hostel rooms, common areas and residential facilities.',
+};
+
+// ─── API CHECK ────────────────────────────────────────────
+async function checkApi() {
+  try {
+    const r = await fetch(`${API}/health`, {signal: AbortSignal.timeout(4000)});
+    const j = await r.json();
+    const el = document.getElementById('apiDot');
+    if (r.ok) {
+      el.textContent = '⚡ Live';
+      // Update chatbot status
+      updateChatStatus(j.chatbot);
+    } else { el.textContent = 'Offline'; el.className = 'api-dot off'; }
+  } catch(_) {
+    const el = document.getElementById('apiDot');
+    el.textContent = 'Offline'; el.className = 'api-dot off';
+  }
+}
+
+let chatbotEnabled = false;
+function updateChatStatus(enabled) {
+  chatbotEnabled = enabled;
+  const el = document.getElementById('cStatus');
+  if (enabled) { el.textContent = '✅ AI Ready — Ask me anything!'; el.className = 'chat-status ok'; }
+  else { el.textContent = '⚠️ Add ANTHROPIC_API_KEY to .env for full AI'; el.className = 'chat-status'; }
+}
+
+// ─── LEVEL ────────────────────────────────────────────────
+function setLevel(lv) {
+  LV = lv;
+  document.getElementById('ugBtn').classList.toggle('on', lv==='UG');
+  document.getElementById('pgBtn').classList.toggle('on', lv==='PG');
+  const ex=document.getElementById('exam'), co=document.getElementById('course');
+  if (lv==='UG') {
+    ex.innerHTML='<option value="EAMCET_ENG">TS EAMCET – Engineering</option><option value="EAMCET_AG">TS EAMCET – Agriculture/Pharmacy</option>';
+    co.innerHTML='<option value="CSE">Computer Science (CSE)</option><option value="AIDS">AI & Data Science</option><option value="AIML">AI & Machine Learning</option><option value="IT">Information Technology</option><option value="ECE">Electronics & Communication</option><option value="EEE">Electrical Engineering</option><option value="MECH">Mechanical Engineering</option><option value="CIVIL">Civil Engineering</option><option value="CHEM">Chemical Engineering</option>';
+  } else {
+    ex.innerHTML='<option value="PGECET">TS PGECET – M.Tech/M.E.</option><option value="ICET_MBA">TS ICET – MBA</option><option value="ICET_MCA">TS ICET – MCA</option>';
+    co.innerHTML='<option value="MBA">MBA</option><option value="MCA">MCA</option><option value="ME_CSE">M.Tech – CSE</option><option value="ME_ECE">M.Tech – ECE</option><option value="MTECH">M.Tech – General</option>';
+  }
+}
+
+// ─── PREDICT ──────────────────────────────────────────────
+async function predict() {
+  const rank = parseInt(document.getElementById('rank').value);
+  if (!rank || rank < 1) { toast('Please enter a valid rank!','err'); return; }
+  const cat=document.getElementById('cat').value, course=document.getElementById('course').value;
+  const yr=document.getElementById('yr').value, dist=document.getElementById('dist').value;
+  const ctype=document.getElementById('ctype').value;
+  const btn=document.getElementById('pBtn');
+  btn.disabled=true; btn.innerHTML='<span class="spin"></span>Predicting…';
+  try {
+    const r = await fetch(`${API}/colleges/predict`, {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({rank, category:cat, course, year:yr, level:LV, region:dist, type:ctype})
+    });
+    const j = await r.json();
+    if (!j.success) throw new Error(j.message);
+    if (!j.data.length) { toast('No colleges found — adjust your filters.','err'); return; }
+    allR = j.data.map(c => ({...c, year:parseInt(yr)}));
+    renderAll(j, yr);
+    toast(`Found ${j.data.length} colleges!`,'ok');
+  } catch(e) { console.error(e); toast('Could not reach server.','err'); }
+  finally { btn.disabled=false; btn.innerHTML='⚡ Predict My Admissions'; }
+}
+
+// ─── RENDER ───────────────────────────────────────────────
+function renderAll(j, yr) {
+  document.getElementById('rs').classList.add('show');
+  document.getElementById('barYr').textContent = yr;
+  renderZones(j.zoneSummary);
+  renderBar(allR.slice(0,15));
+  renderPie(j.zoneSummary);
+  renderTrend(allR[0]);
+  renderTable(allR);
+  buildMap(allR);
+  document.getElementById('rs').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function renderZones(z) {
+  document.getElementById('zoneRow').innerHTML = `
+<div class="zc safe"><div class="pct">${z.safe.pct}%</div><div class="zlbl">✅ Safe Zone</div><div class="zcnt">${z.safe.count} colleges — high chance</div></div>
+<div class="zc mod"><div class="pct">${z.moderate.pct}%</div><div class="zlbl">⚠️ Moderate Zone</div><div class="zcnt">${z.moderate.count} colleges</div></div>
+<div class="zc tough"><div class="pct">${z.tough.pct}%</div><div class="zlbl">🔴 Tough Zone</div><div class="zcnt">${z.tough.count} colleges</div></div>`;
+}
+
+function renderBar(d) {
+  const ctx = document.getElementById('barC').getContext('2d');
+  if (barCI) barCI.destroy();
+  const clr = d.map(c => c.zone==='safe'?'#22d46e': c.zone==='moderate'?'#f0a020':'#e84040');
+  barCI = new Chart(ctx, {type:'bar',data:{labels:d.map(c=>c.short),datasets:[{label:'Closing Rank',data:d.map(c=>c.cutoff),backgroundColor:clr.map(c=>c+'88'),borderColor:clr,borderWidth:1.5,borderRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:x=>` Rank: ${x.parsed.y.toLocaleString()}`}}},scales:{x:{ticks:{color:'#6878bb',font:{size:8}},grid:{color:'rgba(37,45,85,.4)'}},y:{ticks:{color:'#6878bb',font:{size:8},callback:v=>v.toLocaleString()},grid:{color:'rgba(37,45,85,.4)'},beginAtZero:true}}}});
+}
+
+function renderPie(z) {
+  const ctx = document.getElementById('pieC').getContext('2d');
+  if (pieCI) pieCI.destroy();
+  pieCI = new Chart(ctx, {type:'doughnut',data:{labels:['Safe','Moderate','Tough'],datasets:[{data:[z.safe.count,z.moderate.count,z.tough.count],backgroundColor:['#22d46e88','#f0a02088','#e8404088'],borderColor:['#22d46e','#f0a020','#e84040'],borderWidth:2}]},options:{responsive:true,maintainAspectRatio:false,cutout:'63%',plugins:{legend:{display:false}}}});
+  document.getElementById('pieLgd').innerHTML = [['Safe','#22d46e',z.safe.count],['Moderate','#f0a020',z.moderate.count],['Tough','#e84040',z.tough.count]].map(([l,c,n])=>`<div class="pli"><div class="pld" style="background:${c}"></div><span>${l}</span><span style="margin-left:auto;font-weight:600;color:${c}">${n}</span></div>`).join('');
+}
+
+function renderTrend(col) {
+  if (!col) return;
+  document.getElementById('trendLbl').textContent = `${col.short} — ${document.getElementById('cat').value}`;
+  const cat = document.getElementById('cat').value;
+  fetch(`${API}/colleges/${col.id}/cutoffs`).then(r=>r.json()).then(j=>{
+    if (!j.success) return;
+    const co=j.data.cutoffs, yrs=[2022,2023,2024,2025], rk=yrs.map(y=>co[y]?.[cat]||0);
+    document.getElementById('trendG').innerHTML = yrs.map((y,i)=>{
+      const r=rk[i],p=rk[i-1]; let ch='';
+      if(i>0&&p){const d=r-p; ch=d<0?`<div class="yc up">↓${Math.abs(d).toLocaleString()}</div>`:d>0?`<div class="yc dn">↑${Math.abs(d).toLocaleString()}</div>`:`<div class="yc" style="color:var(--muted)">—</div>`;}
+      return `<div class="tb"><div class="yl">${y}</div><div class="yr">${r.toLocaleString()}</div>${ch}</div>`;
+    }).join('');
+  }).catch(()=>{});
+}
+
+// ─── TABLE ────────────────────────────────────────────────
+function renderTable(d) {
+  document.getElementById('rcnt').textContent = `${d.length} colleges`;
+  document.getElementById('srch').value='';
+  document.getElementById('zf').value='ALL';
+  document.getElementById('tf').value='ALL';
+  document.getElementById('sf').value='rank';
+  drawTable(d);
+}
+
+function filter() {
+  const q=document.getElementById('srch').value.toLowerCase();
+  const z=document.getElementById('zf').value, t=document.getElementById('tf').value, s=document.getElementById('sf').value;
+  let d=[...allR];
+  if(q) d=d.filter(c=>c.name.toLowerCase().includes(q)||c.short.toLowerCase().includes(q)||(c.location||'').toLowerCase().includes(q));
+  if(z!=='ALL') d=d.filter(c=>c.zone===z);
+  if(t!=='ALL') d=d.filter(c=>c.type===t);
+  if(s==='fee') d.sort((a,b)=>a.fee-b.fee);
+  else if(s==='pkg') d.sort((a,b)=>b.avgPackage-a.avgPackage);
+  else d.sort((a,b)=>a.cutoff-b.cutoff);
+  document.getElementById('rcnt').textContent = `${d.length} colleges`;
+  drawTable(d);
+  if(VIEW==='map') updateMkrs(d);
+}
+
+function drawTable(d) {
+  const tb = document.getElementById('tbody');
+  if(!d.length){tb.innerHTML='<tr><td colspan="8" class="empty">No colleges match.</td></tr>';return;}
+  tb.innerHTML = d.map((c,i)=>`
+<tr onclick="openModal(${c.id})">
+  <td style="color:var(--muted);font-size:9px">${i+1}</td>
+  <td><div class="cn">${c.name}<small>${c.short} · ${c.type}${c.naac?' · NAAC '+c.naac:''}</small></div></td>
+  <td style="font-size:9px;color:var(--muted)">${DIST[c.region]||c.region}</td>
+  <td><span class="ztag ${c.zone}">${c.zone==='safe'?'✅ Safe':c.zone==='moderate'?'⚠️ Moderate':'🔴 Tough'}</span></td>
+  <td><span class="rnk">${c.cutoff.toLocaleString()}</span></td>
+  <td><span class="fee">₹${c.fee>0?(c.fee/1000).toFixed(0)+'K':'Free'}</span></td>
+  <td style="color:var(--a2);font-weight:600;font-size:10px">₹${c.avgPackage}L</td>
+  <td><button class="det-btn">Details</button></td>
+</tr>`).join('');
+}
+
+// ─── VIEW ─────────────────────────────────────────────────
+function setView(v) {
+  VIEW=v;
+  document.getElementById('tblBtn').classList.toggle('on',v==='table');
+  document.getElementById('mapBtn').classList.toggle('on',v==='map');
+  document.getElementById('mapBtn').classList.toggle('map-on',v==='map');
+  document.getElementById('tblPanel').classList.toggle('hide',v==='map');
+  document.getElementById('mapPanel').classList.toggle('show',v==='map');
+  if(v==='map') setTimeout(()=>{if(rMap){rMap.invalidateSize();fitMap();}},80);
+}
+
+// ─── RESULTS MAP ──────────────────────────────────────────
+function zc(z){return z==='safe'?'#22d46e':z==='moderate'?'#f0a020':'#e84040';}
+
+function makePin(z,t) {
+  const f=zc(z), ring=(t==='GOVT'||t==='AIDED')?'#3d8ef0':f;
+  return L.divIcon({html:`<svg xmlns="http://www.w3.org/2000/svg" width="26" height="34" viewBox="0 0 26 34"><path d="M13 1C7 1 2 6 2 12c0 8.2 11 21 11 21S24 20.2 24 12C24 6 19 1 13 1z" fill="${f}" stroke="${ring}" stroke-width="2"/><circle cx="13" cy="12" r="4.5" fill="white" opacity="0.92"/></svg>`,className:'',iconSize:[26,34],iconAnchor:[13,34],popupAnchor:[0,-34]});
+}
+
+function buildMap(data) {
+  if(rMap){rMap.remove();rMap=null;mkrs=[];}
+  rMap=L.map('rMap',{zoomControl:true}).setView([17.8,79.1],7);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap',maxZoom:18}).addTo(rMap);
+  const s=data.filter(c=>c.zone==='safe').length, m=data.filter(c=>c.zone==='moderate').length, t=data.filter(c=>c.zone==='tough').length;
+  document.getElementById('mapStats').innerHTML=`
+<div class="ms s"><div class="mn">${s}</div><div class="ml">✅ Safe</div></div>
+<div class="ms m"><div class="mn">${m}</div><div class="ml">⚠️ Moderate</div></div>
+<div class="ms t"><div class="mn">${t}</div><div class="ml">🔴 Tough</div></div>
+<div class="ms" style="background:rgba(61,142,240,.05);border-color:rgba(61,142,240,.2)"><div class="mn" style="color:var(--blue)">${data.length}</div><div class="ml">Total</div></div>`;
+  data.forEach(c=>{
+    const mk=L.marker([c.lat,c.lng],{icon:makePin(c.zone,c.type),title:c.name}).addTo(rMap).bindPopup(mkPop(c),{maxWidth:235});
+    mk._id=c.id; mk._z=c.zone; mkrs.push(mk);
+  });
+  fitMap();
+}
+
+function mkPop(c) {
+  const fee=c.fee>0?`₹${(c.fee/1000).toFixed(0)}K`:'Free';
+  return `<div class="lpop">
+<div class="lpop-name">${c.name}</div>
+<div class="lpop-addr">📍 ${c.location}</div>
+<div class="lpop-tags">
+  <span class="ltag ${c.zone}">${c.zone==='safe'?'✅ Safe':c.zone==='moderate'?'⚠️ Moderate':'🔴 Tough'}</span>
+  <span class="ltag type">${c.type}</span>
+  ${c.naac?`<span class="ltag naac">NAAC ${c.naac}</span>`:''}
+</div>
+<div class="lpop-grid">
+  <div class="lps"><div class="lv">${c.cutoff.toLocaleString()}</div><div class="ll">Cutoff Rank</div></div>
+  <div class="lps"><div class="lv">₹${c.avgPackage}L</div><div class="ll">Avg Package</div></div>
+  <div class="lps"><div class="lv">${fee}</div><div class="ll">Annual Fee</div></div>
+  <div class="lps"><div class="lv">${c.established||'—'}</div><div class="ll">Est.</div></div>
+</div>
+<button class="lpop-btn" onclick="openModal(${c.id})">📋 Details + Gallery + Map</button>
+</div>`;
+}
+
+function updateMkrs(filtered) {
+  const ids=new Set(filtered.map(c=>c.id));
+  mkrs.forEach(m=>{
+    const show=ids.has(m._id);
+    if(show){if(!rMap.hasLayer(m))m.addTo(rMap);}
+    else{if(rMap.hasLayer(m))m.removeFrom(rMap);}
+  });
+}
+
+function mzf(btn) {
+  document.querySelectorAll('.mcb[data-z]').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  const z=btn.dataset.z;
+  mkrs.forEach(m=>{
+    const show=z==='ALL'||m._z===z;
+    if(show){if(!rMap.hasLayer(m))m.addTo(rMap);}
+    else{if(rMap.hasLayer(m))m.removeFrom(rMap);}
+  });
+}
+
+function fitMap() {
+  if(!rMap||!mkrs.length)return;
+  const vis=mkrs.filter(m=>rMap.hasLayer(m));
+  if(!vis.length)return;
+  rMap.fitBounds(L.featureGroup(vis).getBounds().pad(0.12));
+}
+
+// ─── MODAL ────────────────────────────────────────────────
+async function openModal(id) {
+  curModal=id;
+  const local=allR.find(c=>c.id===id);
+  const yr=document.getElementById('yr').value;
+  const cat=document.getElementById('cat').value;
+  try {
+    const [cr,pkr,gr] = await Promise.all([
+      fetch(`${API}/colleges/${id}`),
+      fetch(`${API}/colleges/${id}/packages`),
+      fetch(`${API}/colleges/${id}/gallery`),
+    ]);
+    const [cj,pj,gj] = await Promise.all([cr.json(),pkr.json(),gr.json()]);
+    if(!cj.success) throw new Error('College not found');
+    const c=cj.data, pkg=pj.success?pj.data.packages:{};
+    curGalData=gj.success?gj.data.gallery:{};
+
+    // Header
+    document.getElementById('mName').textContent=c.name;
+    document.getElementById('mMeta').textContent=`📍 ${c.address||c.location}  ·  ${c.type}  ·  NAAC ${c.naac||'—'}  ·  Est. ${c.established||'—'}`;
+
+    // Info grid
+    const cutoff=c.cutoffs[yr]?.[cat], fee=c.fee?.[cat]||0;
+    document.getElementById('mIG').innerHTML=`
+<div class="ib"><div class="iblbl">Closing Rank (${yr})</div><div class="ibval a">${cutoff?cutoff.toLocaleString():'N/A'}</div></div>
+<div class="ib"><div class="iblbl">Annual Fee (${cat})</div><div class="ibval t">₹${fee>0?(fee/1000).toFixed(0)+'K':'Free'}</div></div>
+<div class="ib"><div class="iblbl">Avg Package (${yr})</div><div class="ibval g">₹${pkg[yr]||'—'}L</div></div>
+<div class="ib"><div class="iblbl">NAAC / Type</div><div class="ibval b">${c.naac||'—'} / ${c.type}</div></div>`;
+
+    // Overview
+    document.getElementById('mChips').innerHTML='<div class="chips-lbl">Courses</div>'+c.courses.map(x=>`<span class="chip">${x}</span>`).join('');
+    document.getElementById('mHi').textContent=c.highlights||'—';
+    document.getElementById('mFac').innerHTML=(c.facilities||[]).map(f=>`<span class="fc-chip">${f}</span>`).join('');
+
+    // Package tab
+    const mx=Math.max(...Object.values(pkg).filter(n=>typeof n==='number'));
+    document.getElementById('mPkg').innerHTML=Object.entries(pkg).sort((a,b)=>b[0]-a[0]).map(([y,v])=>`
+<div class="pr"><div class="pyr">${y}</div><div class="pbw"><div class="pbf" style="width:${(v/mx*100).toFixed(0)}%"></div></div><div class="pamt">₹${v}L</div></div>`).join('');
+    document.getElementById('mRec').textContent=c.topRecruiter||'—';
+
+    // Map links
+    const mapUrl=`https://www.google.com/maps/search/${encodeURIComponent(c.name+' '+(c.address||c.location))}/@${c.lat},${c.lng},17z`;
+    const svUrl=`https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${c.lat},${c.lng}`;
+    document.getElementById('mGM').href=mapUrl;
+    document.getElementById('mSV').href=svUrl;
+    document.getElementById('mWeb').href=gj.success?gj.website:c.website||'#';
+    if(document.getElementById('mWeb').href==='#') document.getElementById('mWeb').style.display='none';
+    else document.getElementById('mWeb').style.display='flex';
+
+    // Reset gallery
+    curGalCat='campus';
+    buildGalCats();
+    renderGal(curGalData, 'campus');
+
+    // Switch to overview tab
+    mTab('ov', document.querySelector('.mtab'));
+
+    // Open modal
+    document.getElementById('ov').classList.add('open');
+    document.body.style.overflow='hidden';
+
+    // Init modal maps
+    setTimeout(()=>{ initMMap(c, local); initGalMap(c); }, 120);
+  } catch(e) { console.error(e); toast('Could not load college details.','err'); }
+}
+
+function buildGalCats() {
+  document.getElementById('gCats').innerHTML = GAL_CATS.map(g=>`<button class="gcat${g.k===curGalCat?' on':''}" onclick="switchGCat('${g.k}',this)">${g.l}</button>`).join('');
+}
+
+function switchGCat(cat, btn) {
+  curGalCat=cat;
+  document.querySelectorAll('.gcat').forEach(b=>b.classList.remove('on'));
+  if(btn) btn.classList.add('on');
+  renderGal(curGalData, cat);
+}
+
+function renderGal(photos, cat) {
+  const imgs=photos[cat]||[];
+  if(!imgs.length) {
+    document.getElementById('gGrid').innerHTML='<div class="gal-err" style="grid-column:1/-1"><span>🖼️</span>No photos for this category</div>';
+  } else {
+    document.getElementById('gGrid').innerHTML=imgs.map((url,i)=>`
+<div class="gal-img-wrap" data-cap="${cat.charAt(0).toUpperCase()+cat.slice(1)} — Photo ${i+1}" onclick="openLB('${url}','${cat} view ${i+1}')">
+  <img class="gal-img" src="${url}" alt="${cat} ${i+1}" loading="lazy"
+    onerror="this.parentElement.innerHTML='<div class=\\'gal-err\\'><span>📷</span>Image unavailable</div>'"
+    onload="this.style.opacity=1" style="opacity:0;transition:opacity .3s"/>
+</div>`).join('');
+  }
+  document.getElementById('gDesc').textContent=GAL_DESC[cat]||'';
+}
+
+function initMMap(c, local) {
+  if(mMap){mMap.remove();mMap=null;}
+  mMap=L.map('mMap',{zoomControl:false,attributionControl:false,dragging:false,scrollWheelZoom:false,doubleClickZoom:false,touchZoom:false,boxZoom:false,keyboard:false}).setView([c.lat,c.lng],15);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18}).addTo(mMap);
+  const clr=local?zc(local.zone):'#3d8ef0';
+  L.circle([c.lat,c.lng],{radius:180,color:clr,fillColor:clr,fillOpacity:.12,weight:2,dashArray:'4,4'}).addTo(mMap);
+  const icon=L.divIcon({html:`<div style="width:13px;height:13px;border-radius:50%;background:${clr};border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.6)"></div>`,className:'',iconSize:[13,13],iconAnchor:[6,6]});
+  L.marker([c.lat,c.lng],{icon}).addTo(mMap).bindTooltip(c.short,{permanent:true,direction:'top',offset:[0,-10]});
+  setTimeout(()=>mMap.invalidateSize(),60);
+}
+
+function initGalMap(c) {
+  if(mGalMap){mGalMap.remove();mGalMap=null;}
+  mGalMap=L.map('mGalleryMap',{zoomControl:true}).setView([c.lat,c.lng],15);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap',maxZoom:18}).addTo(mGalMap);
+  const icon=L.divIcon({html:`<svg xmlns="http://www.w3.org/2000/svg" width="30" height="38" viewBox="0 0 30 38"><path d="M15 1C7.8 1 2 6.8 2 14c0 9.6 13 23 13 23S28 23.6 28 14C28 6.8 22.2 1 15 1z" fill="#e8602a" stroke="#f5a623" stroke-width="2"/><circle cx="15" cy="14" r="5.5" fill="white" opacity="0.9"/></svg>`,className:'',iconSize:[30,38],iconAnchor:[15,38]});
+  L.marker([c.lat,c.lng],{icon}).addTo(mGalMap).bindPopup(`<div style="padding:6px 8px;font-family:'Hind';font-size:11px;font-weight:600">${c.name}</div><div style="padding:0 8px 6px;font-size:9px;color:#6878bb">${c.address||c.location}</div>`).openPopup();
+  setTimeout(()=>mGalMap.invalidateSize(),60);
+}
+
+function mTab(tab, btn) {
+  ['ov','gal','map','pkg'].forEach(t=>{
+    document.getElementById(`tab-${t}`).style.display=t===tab?'block':'none';
+  });
+  document.querySelectorAll('.mtab').forEach(b=>b.classList.remove('on'));
+  if(btn) btn.classList.add('on');
+  else document.querySelectorAll('.mtab')[0].classList.add('on');
+  if(tab==='map' && mGalMap) setTimeout(()=>mGalMap.invalidateSize(),80);
+  if(tab==='gal') renderGal(curGalData, curGalCat);
+}
+
+function closeModal() {
+  document.getElementById('ov').classList.remove('open');
+  document.body.style.overflow='';
+  if(mMap){mMap.remove();mMap=null;}
+  if(mGalMap){mGalMap.remove();mGalMap=null;}
+}
+function ovClick(e){if(e.target===document.getElementById('ov'))closeModal();}
+
+// ─── LIGHTBOX ─────────────────────────────────────────────
+function openLB(url, cap) {
+  document.getElementById('lbImg').src=url;
+  document.getElementById('lbCap').textContent=cap;
+  document.getElementById('lb').classList.add('open');
+}
+function closeLB(){document.getElementById('lb').classList.remove('open');}
+
+// ══════════════════════════════════════════════════════════
+//  AI CHATBOT — fixed working implementation
+// ══════════════════════════════════════════════════════════
+const CHAT_SYSTEM = `You are TsAdmit AI, an expert Telangana admission counsellor. Answer clearly and helpfully.
+
+KEY KNOWLEDGE:
+- TS EAMCET → UG Engineering | TS ICET → MBA/MCA | TS PGECET → M.Tech
+- Categories: OC, BC-A/B/C/D/E, SC, ST, EWS
+- SC/ST: ZERO fees at Government colleges
+- Zone: Safe = rank ≤85% of cutoff | Moderate = 85-105% | Tough = >105%
+
+TOP GOVT COLLEGES (OC cutoff 2025):
+- JNTUH: 2100 | OUCE: 2800 | Stanley: 7500 | KITSW Warangal: 3500 | RGUKT Basar: 3800
+
+TOP AIDED (OC cutoff 2025):
+- CBIT: 4500 | VCE: 5000 | VNRVJIET: 5500 | MJCET: 8000 | GNIT: 9000
+
+TOP PRIVATE UG:
+- MGIT: 6500 | GRIET: 7000 | VBIT: 7800 | SIT-H: 18000 | Woxsen: 23000 | BVRIT: 12000
+
+TOP PG (Avg Package):
+- ISB: ₹26L | BITS Hyd: ₹18.5L | UoH: ₹15.5L | Woxsen: ₹14.5L | VNRVJIET: ₹11.8L
+
+NAAC A+ colleges: JNTUH, CBIT, VNRVJIET, BVRIT, SIT-H, Woxsen, ISB, BITS-PG, UoH, NMIMS-H
+
+FEE STRUCTURE: Govt ₹57,500/yr OC; Aided ₹1.25L; Private ₹72K–1.85L; SC/ST Govt = FREE
+
+Be concise, encouraging, use bullet points. End with a follow-up suggestion.`;
+
+function toggleChat() {
+  chatOpen=!chatOpen;
+  document.getElementById('cWin').classList.toggle('hide',!chatOpen);
+  document.getElementById('fab').classList.toggle('open',chatOpen);
+  if(chatOpen && chatHist.length===0) {
+    addBot("Hello! 👋 I'm **TsAdmit AI**, your Telangana admission counsellor.\n\nI can help with:\n• College recommendations by rank\n• Cutoffs, fees, NAAC grades\n• Hostel and facility info\n• Comparing colleges\n• Counselling process guidance\n\nWhat would you like to know?");
+  }
+  if(chatOpen) setTimeout(()=>document.getElementById('cInp').focus(),100);
+}
+
+function clearChat() {
+  chatHist=[];
+  document.getElementById('cMsgs').innerHTML='';
+  addBot('Chat cleared! Ask me anything about Telangana college admissions 😊');
+}
+
+function cKey(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMsg();}}
+function aResize(el){el.style.height='auto';el.style.height=Math.min(el.scrollHeight,75)+'px';}
+function useSug(btn){document.getElementById('cInp').value=btn.textContent;sendMsg();}
+
+async function sendMsg() {
+  const inp=document.getElementById('cInp');
+  const text=inp.value.trim();
+  if(!text)return;
+  inp.value=''; inp.style.height='auto';
+  document.getElementById('sendBtn').disabled=true;
+  document.getElementById('sugRow').style.display='none';
+
+  addUser(text);
+  chatHist.push({role:'user',content:text});
+  const tid=addTyping();
+
+  try {
+    let reply='';
+    // Try server-side proxy first
+    try {
+      const r=await fetch(`${API}/colleges/chatbot`,{
+        method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({messages:chatHist.slice(-10)}),
+        signal:AbortSignal.timeout(30000),
+      });
+      const j=await r.json();
+      if(j.success) { reply=j.text; }
+      else if(j.fallback || !j.success) {
+        // Server has no API key — use offline fallback
+        reply=offlineReply(text);
+      } else { throw new Error(j.message); }
+    } catch(fetchErr) {
+      // Network error or server down — use offline fallback
+      reply=offlineReply(text);
+    }
+    removeTyping(tid);
+    addBot(reply);
+    chatHist.push({role:'assistant',content:reply});
+  } catch(e) {
+    removeTyping(tid);
+    addBot("Sorry, something went wrong. Please try again! 😅");
+  }
+  document.getElementById('sendBtn').disabled=false;
+}
+
+// Smart offline fallback with real data
+function offlineReply(q) {
+  const lower = q.toLowerCase();
+
+  if(lower.match(/\b(\d{3,6})\b/)) {
+    const rank = parseInt(lower.match(/\b(\d{3,6})\b/)[0]);
+    return getRankAdvice(rank, lower);
+  }
+  if(lower.includes('fee') && (lower.includes('sc')||lower.includes('st'))) return `**SC/ST Fee Structure at Govt Colleges:**\n• All Telangana govt colleges: **FREE** (₹0) for SC/ST students\n• This includes JNTUH, OUCE, Stanley, KITSW Warangal, RGUKT Basar, GECN Nizamabad\n• Aided colleges: ₹40,000–₹50,000/yr for SC/ST\n• Private: ₹20,000–₹40,000 concession varies\n\n💡 Always apply for scholarship at tspost.in`;
+  if(lower.includes('jntuh')&&lower.includes('cbit')) return `**JNTUH vs CBIT Comparison:**\n• **JNTUH**: Govt, OC rank ~2100, fee ₹57.5K/yr, NAAC A+, 50+ years, 12.8L avg pkg\n• **CBIT**: Aided, OC rank ~4500, fee ₹1.25L/yr, NAAC A+, 45 years, 11.2L avg pkg\n\n**Choose JNTUH if:** rank < 2500, prefer lower fees, want government brand\n**Choose CBIT if:** rank 2500–5500, OK with slightly higher fee, want strong placement network\n\n💡 Both are excellent — JNTUH has slight edge for research; CBIT for industry connections.`;
+  if(lower.includes('cse')||lower.includes('computer')) return `**Top CSE Colleges in Telangana (2025):**\n• JNTUH — OC rank 2100 | ₹57.5K | NAAC A+\n• OUCE — OC rank 2800 | ₹57.5K | NAAC A\n• CBIT — OC rank 4500 | ₹1.25L | NAAC A+\n• VNRVJIET — OC rank 5500 | ₹1.25L | NAAC A+\n• GRIET — OC rank 7000 | ₹1.45L | NAAC A\n• KITSW (Warangal) — OC rank 3500 | ₹57.5K | NAAC A\n\n💡 Ask me about any specific college for more details!`;
+  if(lower.includes('hostel')) return `**Hostel Facilities:**\n• Most govt & private colleges have separate boys+girls hostels\n• **Fully residential**: RGUKT Basar, RGUKT Nizamabad\n• **Best hostels**: VNRVJIET, GRIET, BVRIT, SNIST (pool!), Woxsen (luxury)\n• Average hostel fee: ₹40,000–₹80,000/yr\n• Govt college hostels are heavily subsidised for SC/ST\n\n💡 Which specific college hostel do you want to know about?`;
+  if(lower.includes('naac')) return `**NAAC A+ Colleges in Telangana:**\n• JNTUH, CBIT, VNRVJIET, BVRIT (Narsapur)\n• SIT-H (Symbiosis), Woxsen University\n• ISB, BITS Pilani HYD, UoH, NMIMS-H (PG)\n\n**NAAC A Colleges (top):**\nOUCE, VCE, MGIT, GRIET, KITSW Warangal, and many more.\n\n💡 NAAC grade matters for NBA accreditation, scholarship eligibility, and employer recognition.`;
+  if(lower.includes('package')||lower.includes('placement')||lower.includes('salary')) return `**Top Placement Packages (2025 Average):**\n• ISB Hyderabad: ₹26L (MBA)\n• BITS Pilani HYD: ₹18.5L\n• UoH: ₹15.5L\n• Woxsen: ₹14.5L\n• VNRVJIET: ₹11.8L\n• JNTUH: ₹12.8L\n• CBIT: ₹11.2L\n• GRIET: ₹8.5L\n• BVRIT: ₹8.5L\n\n💡 For the best ROI: govt colleges offer low fees + good packages.`;
+  if(lower.includes('warangal')) return `**Top Colleges in Warangal:**\n• KITSW (Govt) — OC rank 3500 | ₹57.5K | NAAC A | 8.8L pkg\n• KUCE (Govt) — OC rank 6000 | ₹57.5K | NAAC A\n• SR Engineering (Pvt) — OC rank 8500 | ₹1.18L | NAAC A\n• KITS Warangal (Pvt) — OC rank 15000 | ₹96K\n• Vaagdevi Engineering — OC rank 18000\n\n💡 KITSW is the clear top choice in Warangal for govt seats.`;
+  if(lower.includes('counselling')||lower.includes('process')) return `**TS EAMCET Counselling Process:**\n1. Certificate Verification at Help Line Centre\n2. Web Options Entry (rank-wise preference list)\n3. Seat Allotment (based on rank + category + options)\n4. Self-reporting to allotted college\n5. Document verification + fee payment\n6. Freezing/Sliding options (if available)\n\n**Important:** Always fill maximum web options for better chances!\n\n💡 Visit tspolycet.nic.in for official counselling schedule.`;
+
+  return `I can help with:\n• **Rank-based predictions** — just tell me your rank!\n• College comparisons (e.g. "JNTUH vs CBIT")\n• Fee structure, hostel info, NAAC grades\n• Placement packages and recruiters\n• District-wise college lists\n\nTry: *"Which colleges are safe with rank 8000 in CSE?"*`;
+}
+
+function getRankAdvice(rank, context) {
+  let suggestions = [];
+  if(rank <= 2100) suggestions.push('✅ **JNTUH** (OC 2100) — SAFE');
+  else if(rank <= 2500) suggestions.push('⚠️ **JNTUH** (OC 2100) — MODERATE/TOUGH');
+  if(rank <= 2800) suggestions.push('✅ **OUCE** (OC 2800) — SAFE');
+  if(rank <= 3500) suggestions.push('✅ **KITSW Warangal** (OC 3500) — SAFE');
+  if(rank <= 3800) suggestions.push('✅ **RGUKT Basar** (OC 3800) — SAFE');
+  if(rank <= 4500) suggestions.push('✅ **CBIT** (OC 4500) — SAFE (Aided, ₹1.25L/yr)');
+  else if(rank <= 4800) suggestions.push('⚠️ **CBIT** (OC 4500) — MODERATE');
+  if(rank <= 5000) suggestions.push('✅ **VCE** (OC 5000) — SAFE (Aided, ₹1.25L/yr)');
+  if(rank <= 5500) suggestions.push('✅ **VNRVJIET** (OC 5500) — SAFE (Aided, ₹1.25L/yr)');
+  if(rank <= 6500) suggestions.push('✅ **MGIT** (OC 6500) — SAFE (Private, ₹1.45L/yr)');
+  if(rank <= 7500) suggestions.push('✅ **Stanley Govt** (OC 7500) — SAFE (Free for SC/ST)');
+  if(rank <= 8000) suggestions.push('✅ **MJCET** (OC 8000) — SAFE (Aided, ₹1.25L/yr)');
+  if(rank <= 12000) suggestions.push('✅ **BVRIT Narsapur** (OC 12000) — SAFE (NAAC A+, ₹1.18L/yr)');
+  if(rank > 12000) suggestions.push('✅ **GRIET, VBIT, SNIST, VCEH** (OC 7000–13000 range) — likely SAFE');
+  if(rank > 20000) suggestions.push('✅ **Many private colleges** (rank 20K–60K range) — many SAFE options');
+
+  const list = suggestions.slice(0,5).join('\n');
+  const zone = rank <= 2100 ? 'Safe' : rank <= 3000 ? 'Moderate at top govt' : 'Good options available';
+  return `**Based on rank ${rank.toLocaleString()} (OC/General):**\n\n${list||'✅ Many mid-range private colleges are available.'}\n\n**Status:** ${zone}\n\n💡 Use the prediction tool above with your exact category for precise results!`;
+}
+
+function addUser(text) {
+  const el=document.createElement('div'); el.className='msg usr';
+  el.innerHTML=`<div class="m-av">👤</div><div class="m-bbl">${esc(text)}</div>`;
+  document.getElementById('cMsgs').appendChild(el); scrollC();
+}
+
+function addBot(text) {
+  const el=document.createElement('div'); el.className='msg bot';
+  el.innerHTML=`<div class="m-av">🤖</div><div class="m-bbl">${fmt(text)}</div>`;
+  document.getElementById('cMsgs').appendChild(el); scrollC();
+}
+
+function addTyping() {
+  const id='ty-'+Date.now();
+  const el=document.createElement('div'); el.className='msg bot'; el.id=id;
+  el.innerHTML=`<div class="m-av">🤖</div><div class="typing"><span></span><span></span><span></span></div>`;
+  document.getElementById('cMsgs').appendChild(el); scrollC(); return id;
+}
+
+function removeTyping(id){document.getElementById(id)?.remove();}
+function scrollC(){const c=document.getElementById('cMsgs');c.scrollTop=c.scrollHeight;}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function fmt(s) {
+  return esc(s)
+    .replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>')
+    .replace(/^[•\-] (.*)/gm,'<li>$1</li>')
+    .replace(/(<li>[\s\S]*?<\/li>)+/g,m=>`<ul>${m}</ul>`)
+    .replace(/\n\n+/g,'</p><p>')
+    .replace(/\n/g,'<br/>');
+}
+
+// ─── TOAST ────────────────────────────────────────────────
+function toast(msg,type='info') {
+  const el=document.createElement('div'); el.className=`toast ${type==='err'?'err':'ok'}`; el.textContent=msg;
+  document.body.appendChild(el);
+  setTimeout(()=>{el.style.opacity='0';el.style.transition='opacity .3s';},3000);
+  setTimeout(()=>el.remove(),3400);
+}
+
+// ─── KEYBOARD ─────────────────────────────────────────────
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){closeModal();closeLB();if(chatOpen)toggleChat();}
+  if(e.key==='Enter'&&document.activeElement.id==='rank')predict();
+});
+
+// ─── INIT ─────────────────────────────────────────────────
+checkApi();
+</script>
+</body>
+</html>
